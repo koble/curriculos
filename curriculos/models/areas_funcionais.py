@@ -24,5 +24,4 @@ class areas_funcionais(models.Model):
          'curriculos.cargos',
          'area_funcional_id',
          string=u'Cargos',
-         ondelete='restrict',
      )

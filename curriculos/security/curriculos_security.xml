@@ -10,9 +10,9 @@
 
   <record model="res.groups" id="curriculos_user">
     <field name="name">Usuário</field>
-    <field name="category_id"
-           ref="curriculos.model_curriculos"
-    />
+<!--    <field name="category_id"-->
+<!--           ref="curriculos.model_curriculos"-->
+<!--    />-->
   </record>
 
   </data>

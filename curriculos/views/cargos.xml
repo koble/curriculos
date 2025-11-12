@@ -1,21 +1,6 @@
 <odoo>
   <data>
    
-  <!-- Action to open Cargos list -->
-  <act_window id="action_curriculos_cargos"
-    name="Cargos"
-    res_model="curriculos.cargos"
-    view_mode="tree,form" 
-  />
-
-  <!-- Menu item to open Cargos list -->
-  <menuitem id="menu_curriculos_cargos"
-    name="Cargos"
-    parent="menu_curriculos_configuracoes"
-    action="action_curriculos_cargos" 
-    groups="curriculos_user"
-  />
-
   <!-- Search for Cargos -->
   <record id="search_curriculos_cargos" model="ir.ui.view">
     <field name="name">Cargos Search</field>
@@ -31,15 +16,15 @@
     </field>
   </record>
 
-  <!-- Tree View for Cargos -->
-  <record id="view_tree_curriculos_cargos" model="ir.ui.view">
-    <field name="name">Cargos Tree View</field>
+  <!-- List View for Cargos -->
+  <record id="view_list_curriculos_cargos" model="ir.ui.view">
+    <field name="name">Cargos List View</field>
     <field name="model">curriculos.cargos</field>
     <field name="arch" type="xml">
-      <tree string="Cargos">
+      <list string="Cargos">
         <field name="name"/>
         <field name="area_funcional_id"/>
-      </tree>
+      </list>
     </field>
   </record>
 
@@ -66,11 +51,11 @@
                        nolabel="1" 
                        readonly="1"
                 >
-                <tree>
+                <list>
                   <field name="curriculos_ids"/>
                   <field name="inicio"/>
                   <field name="fim"/>
-                </tree>
+                </list>
                 </field>
               </page>
             </notebook>
@@ -79,6 +64,26 @@
       </form>
     </field>
   </record>
+
+  <!-- Action to open Cargos list -->
+<!--  <act_window id="action_curriculos_cargos"-->
+<!--    name="Cargos"-->
+<!--    res_model="curriculos.cargos"-->
+<!--    view_mode="list,form" -->
+<!--  />-->
+  <record id="action_curriculos_cargos" model="ir.actions.act_window">
+    <field name="name">Cargos</field>
+    <field name="res_model">curriculos.cargos</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- Menu item to open Cargos list -->
+  <menuitem id="menu_curriculos_cargos"
+    name="Cargos"
+    parent="menu_curriculos_configuracoes"
+    action="action_curriculos_cargos"
+    groups="curriculos_user"
+  />
 
   </data>
 </odoo>

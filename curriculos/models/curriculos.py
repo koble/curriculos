@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo       import models, fields, api, exceptions
-import textract
+#import textract
 import tempfile
 import base64
 
@@ -58,25 +58,23 @@ class curriculos(models.Model):
      curriculos_linguas_rel_ids   = fields.One2many(
          'curriculos.linguas_curriculos_rel',
          'curriculos_ids',
-         ondelete='cascade',
      )
      experiencias_ids             = fields.One2many(
          'curriculos.experiencias',
          'curriculos_ids',
-         ondelete='cascade',
      )
 
-     @api.depends('anexo')
-     def _compute_conteudo_indexado(self):
-         for curriculo in self:
-             conteudo_indexado = False
-             if curriculo.anexo:
-                 arquivo = tempfile.NamedTemporaryFile(delete=False, suffix='.pdf')
-                 arquivo.seek(0)
-                 arquivo.write(base64.b64decode(curriculo.anexo))
-                 arquivo.flush()
-                 conteudo_indexado = textract.process(arquivo.name)
-             curriculo.conteudo_indexado = conteudo_indexado
+#     @api.depends('anexo')
+#     def _compute_conteudo_indexado(self):
+#         for curriculo in self:
+#             conteudo_indexado = False
+#             if curriculo.anexo:
+#                 arquivo = tempfile.NamedTemporaryFile(delete=False, suffix='.pdf')
+#                 arquivo.seek(0)
+#                 arquivo.write(base64.b64decode(curriculo.anexo))
+#                 arquivo.flush()
+#                 conteudo_indexado = textract.process(arquivo.name)
+#             curriculo.conteudo_indexado = conteudo_indexado
 
      def compute_conteudo_indexado(self):
          self.ensure_one()

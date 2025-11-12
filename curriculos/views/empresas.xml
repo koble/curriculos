@@ -1,29 +1,14 @@
 <odoo>
   <data>
    
-  <!-- Action to open Empresas list -->
-  <act_window id="action_curriculos_empresas"
-    name="Empresas"
-    res_model="curriculos.empresas"
-    view_mode="tree,form" 
-  />
-
-  <!-- Menu item to open Empresas list -->
-  <menuitem id="menu_curriculos_empresas"
-    name="Empresas"
-    parent="menu_curriculos_configuracoes"
-    action="action_curriculos_empresas" 
-    groups="curriculos_user"
-  />
-
-  <!-- Tree View for Empresas -->
-  <record id="view_tree_curriculos_empresas" model="ir.ui.view">
-    <field name="name">Línguas Tree View</field>
+  <!-- List View for Empresas -->
+  <record id="view_list_curriculos_empresas" model="ir.ui.view">
+    <field name="name">Línguas List View</field>
     <field name="model">curriculos.empresas</field>
     <field name="arch" type="xml">
-      <tree string="Empresas">
+      <list string="Empresas">
         <field name="name"/>
-      </tree>
+      </list>
     </field>
   </record>
 
@@ -45,6 +30,27 @@
       </form>
     </field>
   </record>
+
+  <!-- Action to open Empresas list -->
+<!--  <act_window id="action_curriculos_empresas"-->
+<!--    name="Empresas"-->
+<!--    res_model="curriculos.empresas"-->
+<!--    view_mode="list,form" -->
+<!--  />-->
+  <record id="action_curriculos_empresas" model="ir.actions.act_window">
+    <field name="name">Empresas</field>
+    <field name="res_model">curriculos.empresas</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+
+  <!-- Menu item to open Empresas list -->
+  <menuitem id="menu_curriculos_empresas"
+    name="Empresas"
+    parent="menu_curriculos_configuracoes"
+    action="action_curriculos_empresas"
+    groups="curriculos_user"
+  />
 
   </data>
 </odoo>

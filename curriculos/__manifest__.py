@@ -43,8 +43,9 @@
         'views/profissoes.xml',
     ],
     # only loaded in demonstration mode
-    'demo': [
-        'demo/demo.xml',
-    ],
+    # 'demo': [
+    #     'demo/demo.xml',
+    # ],
+    'license': 'LGPL-3',
     'application': True,
 }

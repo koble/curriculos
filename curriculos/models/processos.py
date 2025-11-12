@@ -2,7 +2,7 @@
 
 from odoo            import models, fields, api, exceptions, _
 from datetime        import datetime, date
-from odoo.exceptions import Warning as UserError
+from odoo.exceptions import UserError
 
 class processos(models.Model):
      _name             = 'curriculos.processos'
@@ -27,14 +27,12 @@ class processos(models.Model):
         u'Prioridade', default='1')
      cliente_id        = fields.Many2one('res.partner',
         string=u'Cliente',
-        auto_join=True,
         domain=[('customer','=','True')],
      )
      state             = fields.Selection(
          [('running',u'Em Progresso'),('done',u'Concluído'),('cancelled',u'Cancelado')],
          string=u'Estágio',
          default='running',
-         track_visibility='always',
      )
      area_funcional_id = fields.Many2one('curriculos.areas_funcionais',
          string=u'Área Funcional'
@@ -47,7 +45,7 @@ class processos(models.Model):
      )
      count_curriculos  = fields.Integer(u'Qtd',
          compute="_conta_curriculos",
-         Store=True,
+         store=True,
      )
      selecionado_id    = fields.Many2one('curriculos.curriculos',
          string=u'Selecionado',
@@ -55,7 +53,6 @@ class processos(models.Model):
      )
 
      @api.depends('curriculos_ids')
-     @api.multi
      def _conta_curriculos(self):
          for s in self:
              s.count_curriculos = s.curriculos_ids and len(s.curriculos_ids) or 0
@@ -96,7 +93,6 @@ class processos(models.Model):
             self.area_funcional_id = self.cargos_id.area_funcional_id
          return res
 
-     @api.multi
      def concluir_processo(self):
          self.ensure_one()
          if not self.selecionado_id:
@@ -111,14 +107,12 @@ class processos(models.Model):
                'data_fim': data,
             })
 
-     @api.multi
      def reabrir_processo(self):
          self.ensure_one()
          self.write({
             'state'   : 'running',
          })
 
-     @api.multi
      def cancelar_processo(self):
          self.ensure_one()
          if not self.data_fim:

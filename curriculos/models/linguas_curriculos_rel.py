@@ -6,12 +6,12 @@ class linguas_curriculos_rel(models.Model):
      _name             = 'curriculos.linguas_curriculos_rel'
      _description      = u'Línguas e Currículos'
      _order            = 'name'
-     _sql_constraints  = [
-         ('rel_unique', 
-          'UNIQUE(curriculos_ids, linguas_ids)', 
-          u'Língua já cadastrada neste currículo !'
-         )
-     ]
+     # _sql_constraints  = [
+     #     ('rel_unique',
+     #      'UNIQUE(curriculos_ids, linguas_ids)',
+     #      u'Língua já cadastrada neste currículo !'
+     #     )
+     # ]
      _order            = 'curriculos_ids,linguas_ids'
 
      proficiencia      = fields.Selection(

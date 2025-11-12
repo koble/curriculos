@@ -1,23 +1,6 @@
 <odoo>
     <data>
 
-        <!-- Action to open Processos list -->
-        <act_window id="action_curriculos_processos"
-                    name="Processos"
-                    res_model="curriculos.processos"
-                    view_mode="kanban,tree,form"
-                    context="{'search_default_filtro_em_progresso': 1}"
-        />
-
-        <!-- Menu item to open Processos list -->
-        <menuitem id="menu_curriculos_Processos"
-                  name="Processos"
-                  parent="menu_curriculos_cadastros"
-                  action="action_curriculos_processos"
-                  sequence="9"
-                  groups="curriculos_user"
-        />
-
         <!-- Search View for Processos -->
         <record id="view_search_curriculos_processos" model="ir.ui.view">
             <field name="name">Processos Search View</field>
@@ -41,7 +24,7 @@
 
         <!-- Kanban View for Processos -->
         <!--
-        <record id="kanban_tree_curriculos_processos" model="ir.ui.view">
+        <record id="kanban_list_curriculos_processos" model="ir.ui.view">
             <field name="name">Processos Kanban View</field>
             <field name="model">curriculos.processos"</field>
             <field name="arch" type="xml">
@@ -71,19 +54,19 @@
         </record>
         -->
 
-        <!-- Tree View for Processos -->
-        <record id="view_tree_curriculos_processos" model="ir.ui.view">
-            <field name="name">Processos Tree View</field>
+        <!-- Lit View for Processos -->
+        <record id="view_list_curriculos_processos" model="ir.ui.view">
+            <field name="name">Processos List View</field>
             <field name="model">curriculos.processos</field>
             <field name="arch" type="xml">
-                <tree string="Processos">
+                <list string="Processos">
                     <field name="name"/>
                     <field name="cliente_id"/>
                     <field name="data_inicio"/>
                     <field name="data_fim"/>
                     <field name="count_curriculos"/>
                     <field name="state"/>
-                </tree>
+                </list>
             </field>
         </record>
 
@@ -94,30 +77,31 @@
             <field name="arch" type="xml">
                 <form string="Processos">
                     <header>
-                        <button string="Concluir" type="object" name="concluir_processo" attrs="{'invisible':[('state','!=','running')]}" class="oe_highlight"/>
-                        <button string="Cancelar" type="object" name="cancelar_processo" attrs="{'invisible':[('state','!=','running')]}"/>
-                        <button string="Reabrir" type="object" name="reabrir_processo" attrs="{'invisible':[('state','=','running')]}"/>
-                        <field name="state" widget="statusbar" statusbar_visible="running,done"/>
+                        <button string="Concluir" type="object" name="concluir_processo" invisible="state != 'running'" class="oe_highlight"/>
+                        <button string="Concluir" type="object" name="concluir_processo" invisible="state != 'running'" class="oe_highlight"/>
+                        <button string="Cancelar" type="object" name="cancelar_processo" invisible="state != 'running'"/>
+                        <button string="Reabrir" type="object" name="reabrir_processo" invisible="state == 'running'"/>
+                        <field name="state" widget="statusbar" invisible="state not in ['running' ,'done']"/>
                     </header>
                     <sheet>
                         <!-- To add form content -->
                         <group name="group_description">
                             <h1>
-                                <field name="name" nolabel="1" colspan="2" attrs="{'readonly':[('state','!=','running')]}"/>
+                                <field name="name" nolabel="1" colspan="2" readonly="state != 'running'"/>
                             </h1>
                             <separator string="Descrição" colspan="2"/>
-                            <field name="description" nolabel="1" attrs="{'readonly':[('state','!=','running')]}"/>
+                            <field name="description" nolabel="1" readonly="state != 'running'"/>
                         </group>
                         <group>
                             <group>
-                                <field name="cliente_id" required="1" attrs="{'readonly':[('state','!=','running')]}"/>
-                                <field name="area_funcional_id" required="1" attrs="{'readonly':[('state','!=','running')]}"
+                                <field name="cliente_id" required="1" readonly="state != 'running'"/>
+                                <field name="area_funcional_id" required="1" readonly="state != 'running'"
                                        options="{
                                        'no_create': True,
                                        'no_open': True
                                        }"
                                 />
-                                <field name="cargos_id" required="1" attrs="{'readonly':[('state','!=','running')]}"
+                                <field name="cargos_id" required="1" readonly="state != 'running'"
                                        options="{
                                        'no_create': True,
                                        'no_open': True
@@ -125,12 +109,12 @@
                                 />
                             </group>
                             <group>
-                                <field name="data_inicio" required="1" attrs="{'readonly':[('state','!=','running')]}"/>
-                                <field name="data_fim" attrs="{'readonly':[('state','!=','running')]}"/>
+                                <field name="data_inicio" required="1" readonly="state != 'running'"/>
+                                <field name="data_fim" readonly="state != 'running'"/>
                             </group>
                         </group>
                         <group>
-                            <field name="selecionado_id" domain="[('id','in',curriculos_ids[0][2])]" attrs="{'readonly':[('state','!=','running')]}"
+                            <field name="selecionado_id" domain="[('id','in',curriculos_ids[0][2])]" readonly="state != 'running'"
                                    options="{
                                    'no_create': True,
                                    'no_open': True,
@@ -140,7 +124,7 @@
                         <group name="group_lists">
                             <notebook>
                                 <page string="Currículos" name="Currículos">
-                                    <field name="curriculos_ids" nolabel="1" attrs="{'readonly':[('state','!=','running')]}"/>
+                                    <field name="curriculos_ids" nolabel="1" readonly="state != 'running'"/>
                                 </page>
                             </notebook>
                         </group>
@@ -154,6 +138,30 @@
                 </form>
             </field>
         </record>
+
+        <!-- Action to open Processos list -->
+        <act_window id="action_curriculos_processos"
+                    name="Processos"
+                    res_model="curriculos.processos"
+                    view_mode="kanban,list,form"
+                    context="{'search_default_filtro_em_progresso': 1}"
+        />
+        <record id="action_curriculos_processos" model="ir.actions.act_window">
+            <field name="name">Processos</field>
+            <field name="res_model">curriculos.processos</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="context">{'search_default_filtro_em_progresso': 1}</field>
+        </record>
+
+
+        <!-- Menu item to open Processos list -->
+        <menuitem id="menu_curriculos_Processos"
+                  name="Processos"
+                  parent="menu_curriculos_cadastros"
+                  action="action_curriculos_processos"
+                  sequence="9"
+                  groups="curriculos_user"
+        />
 
     </data>
 </odoo>
